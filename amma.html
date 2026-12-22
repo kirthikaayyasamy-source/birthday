@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>என் அம்மாவுக்காக 🤍</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8e9e8;font-family:"Noto Sans Tamil",Latha, sans-serif;color:#593d42}
+.book{width:100%;max-width:700px;background:#fffaf7;border-radius:22px;box-shadow:0 8px 30px #80545b25;overflow:hidden}
+header{text-align:center;padding:25px 15px 12px;background:#fff1ef}h1{color:#a65f70;font-size:28px;margin:8px 0}.sub{font-size:13px;color:#98777b}
+.page{min-height:390px;padding:28px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+h2{font-size:21px;color:#a65f70;margin:0 0 20px}.poem{font-size:18px;line-height:2.05;white-space:pre-line}
+.flower{font-size:24px;margin-top:20px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px;border-top:1px solid #f1dfdc}
+button{border:0;border-radius:25px;padding:12px 16px;background:#b86d7c;color:white;font-size:15px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.35}#count{font-size:14px;color:#98777b;white-space:nowrap}
+footer{text-align:center;color:#aa8b8d;font-size:12px;padding:0 12px 18px}
+</style>
+</head>
+<body>
+<div class="book">
+<header><div style="font-size:30px">♡</div><h1>என் அம்மாவுக்காக…</h1><div class="sub">என் உயிருக்கும் மேலான அன்புக்கு · பத்து பக்கக் கவிதை</div></header>
+<div class="page">
+<h2 id="heading"> என் உலகம்</h2>
+<div class="poem" id="poem">உலகம் எனக்குத் தந்த முதல் உறவு நீ,
+உயிர் எனக்குக் கற்றுத் தந்த முதல் மொழி நீ.
+என் விழிகள் திறந்த நொடியிலிருந்து,
+என்னைத் தாங்கும் வானமாக இருப்பவள் நீ.
+
+எத்தனை உறவுகள் வந்தாலும் அம்மா,
+உன்னைப் போல யாரும் ஆக முடியாது.
+என் வாழ்க்கையின் முதல் கவிதையும் நீ,
+என்றென்றும் முடிவில்லாத கவிதையும் நீ.</div>
+<div class="flower">🌷</div>
+</div>
+<div class="controls">
+<button type="button" id="prev" onclick="changePage(-1)" disabled>← முந்தையது</button>
+<span id="count">1 / 10</span>
+<button type="button" id="next" onclick="changePage(1)">அடுத்தது →</button>
+</div>
+<footer>அம்மா… உன் அன்புக்கு இந்த உலகமே ஈடாகாது. 🤍</footer>
+</div>
+<script>
+var pages = [
+["என் உலகம்",`உலகம் எனக்குத் தந்த முதல் உறவு நீ,
+உயிர் எனக்குக் கற்றுத் தந்த முதல் மொழி நீ.
+என் விழிகள் திறந்த நொடியிலிருந்து,
+என்னைத் தாங்கும் வானமாக இருப்பவள் நீ.
+
+எத்தனை உறவுகள் வந்தாலும் அம்மா,
+உன்னைப் போல யாரும் ஆக முடியாது.
+என் வாழ்க்கையின் முதல் கவிதையும் நீ,
+என்றென்றும் முடிவில்லாத கவிதையும் நீ.`],
+["உன் மடி",`கவலைகள் ஆயிரம் மனதில் இருந்தாலும்,
+உன் மடியில் சாய்ந்தால் மறைந்து போகும்.
+உன் கைகள் தலைகோதி வருடும்போது,
+உடைந்த மனமும் மீண்டும் மலர்ந்து போகும்.
+
+உன் மடி எனக்கொரு கோயில் அம்மா,
+உன் அணைப்பு எனக்கொரு சொர்க்கம்.
+எங்கே சென்றாலும் தேடுவது ஒன்றே,
+உன் மடியில் கிடைக்கும் அந்த நிம்மதி.`],
+["உன் தியாகம்",`உன் ஆசைகளை ஓரமாய் வைத்துவிட்டு,
+என் ஆசைக்கு உயிர் கொடுத்தவள் நீ.
+உன் சோர்வை சிரிப்புக்குள் மறைத்துவிட்டு,
+என் சந்தோஷத்தில் மகிழ்ந்தவள் நீ.
+
+நான் கேட்கும் முன்பே புரிந்துகொள்வாய்,
+நான் விழும் முன்பே தாங்கிக்கொள்வாய்.
+உன் தியாகத்தின் அளவை அறிய,
+ஒரு வாழ்நாளும் போதாது அம்மா.`],
+["உன் கோபம்",`நீ திட்டும் வார்த்தைகளுக்குள்ளும்,
+எனக்கான அக்கறை ஒளிந்திருக்கிறது.
+நீ கோபமாகப் பேசும் ஒவ்வொரு நொடியும்,
+என் நலனுக்கான பயம் நிறைந்திருக்கிறது.
+
+அப்போது புரியாமல் போனாலும்,
+இன்று உன் அன்பை உணர்கிறேன்.
+உன் கண்டிப்பும் ஒரு கவிதைதான்,
+அதன் அர்த்தம் அன்பு மட்டும்தான்.`],
+["என் முதல் தோழி",`என் ரகசியம் கேட்கும் தோழி நீ,
+என் கண்ணீரைத் துடைக்கும் உறவும் நீ.
+என் வெற்றியில் என்னைவிட மகிழ்ந்து,
+தோல்வியில் தோளாக நிற்பவளும் நீ.
+
+எதையும் மறைக்கத் தோன்றாத இடம்,
+உன் அருகில் இருக்கும் அந்தச் சிறு நேரம்.
+அம்மா என்ற பெயருக்குள் மட்டும் அல்ல,
+என் சிறந்த தோழியாகவும் இருப்பவள் நீ.`],
+["உன் பிரார்த்தனை",`நான் வெளியே செல்லும் ஒவ்வொரு முறையும்,
+பத்திரமாக வர வேண்டுமென்று வேண்டுவாய்.
+என் பாதை நன்றாக அமைய வேண்டுமென்று,
+உன் மனதுக்குள் தினமும் பிரார்த்திப்பாய்.
+
+எனக்காக நீ ஏற்றும் அந்த நம்பிக்கை,
+என் இருளிலும் ஒளியாக வழிகாட்டும்.
+உன் ஆசீர்வாதம் உடன் இருந்தால்,
+எந்தப் பாதையும் பயமில்லை அம்மா.`],
+["சொல்லாத அன்பு",`சில அன்புகள் வார்த்தைகளில் வராது,
+உன் பார்வையிலேயே புரிந்துவிடும்.
+சில கவலைகள் உதட்டில் தெரியாது,
+உன் மௌனத்திலேயே தெரிந்துவிடும்.
+
+நீ சொல்லாமல் செய்யும் உதவிகள்,
+என் வாழ்வின் அழகான பரிசுகள்.
+உன் சொல்லாத அன்பை உணர்ந்த பிறகு,
+உன்னை இன்னும் அதிகமாய் நேசிக்கிறேன்.`],
+["என் பெருமை",`என் பெயருக்கு முன்னால் நிற்கும்,
+என் வாழ்வின் பெருமை நீதானம்மா.
+நான் உயர்ந்து நிற்கும் ஒவ்வொரு தருணத்திலும்,
+அதன் பின்னால் உன் உழைப்பு இருக்குதம்மா.
+
+என் வெற்றிக்கு நீயே காரணம்,
+என் தைரியத்திற்கு நீயே ஆதாரம்.
+உன்னை மகிழ்விக்கும் நாளுக்காக,
+என் கனவுகளைத் தொடர்ந்து செல்கிறேன்.`],
+["ஒரு வேண்டுதல்",`காலம் எவ்வளவு வேகமாய் ஓடினாலும்,
+உன் சிரிப்பு என்றும் மாறாமல் இருக்கட்டும்.
+உன் கண்களில் கண்ணீர் வராமல்,
+உன் நாட்கள் மகிழ்ச்சியால் நிறையட்டும்.
+
+நீ எனக்காக செய்த எல்லாவற்றுக்கும்,
+அன்பால் பதில் சொல்ல ஆசை அம்மா.
+உன் கையைப் பிடித்தபடி வாழ்நாள் முழுதும்,
+உன் அருகில் இருக்க வேண்டும் அம்மா.`],
+["என்றும் என் அம்மா",`மீண்டும் ஒரு பிறவி இருந்தால்,
+அதிலும் உன் மகளாகப் பிறக்க வேண்டும்.
+எத்தனை உலகம் கிடைத்தாலும்,
+உன் அன்பை மட்டும் தேர்ந்தெடுக்க வேண்டும்.
+
+நான் சொல்ல மறந்த ஆயிரம் நன்றிகள்,
+இந்தப் பத்து பக்கங்களில் பூத்திருக்கின்றன.
+என் மூச்சு இருக்கும் கடைசி நொடி வரை,
+“அம்மா, உன்னை ரொம்ப நேசிக்கிறேன்!” 🤍
+
+இப்படிக்கு,
+உன் செல்லப் பிள்ளை…`]
+];
+var currentPage = 0;
+function changePage(direction) {
+  var nextPage = currentPage + direction;
+  if (nextPage < 0 || nextPage >= pages.length) return;
+  currentPage = nextPage;
+  document.getElementById("heading").textContent = pages[currentPage][0];
+  document.getElementById("poem").textContent = pages[currentPage][1];
+  document.getElementById("count").textContent = (currentPage + 1) + " / " + pages.length;
+  document.getElementById("prev").disabled = currentPage === 0;
+  document.getElementById("next").disabled = currentPage === pages.length - 1;
+}
+</script>
+</body>
+</html>
